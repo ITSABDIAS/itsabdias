@@ -15,6 +15,7 @@ import {
 } from "@/lib/hunter";
 import { toast } from "sonner";
 import { LevelTrack } from "@/components/LevelTrack";
+import { NexusPass } from "@/components/NexusPass";
 import logo from "@/assets/logo.png";
 
 export const Route = createFileRoute("/niveles")({
@@ -47,7 +48,7 @@ const STAFF_SOURCES = [
 
 function LevelsPage() {
   const { user, loading: authLoading } = useAuth();
-  const { isStaff } = useMyRoles();
+  const { isStaff, plan } = useMyRoles();
   const [progress, setProgress] = useState<ProgressData>({ xp: 0, staff_xp: 0, streak: 0, last_daily: null });
   const [stats, setStats] = useState<Record<string, number>>({});
   const [claimed, setClaimed] = useState<Set<string>>(new Set());
@@ -143,6 +144,7 @@ function LevelsPage() {
                 </div>
               </section>
 
+              <NexusPass missions={claimed.size} plan={plan} />
               <Missions stats={stats} claimed={claimed} busy={busy} onClaim={claimMission} />
               {user && <LevelTrack userId={user.id} level={member.level} />}
               <div className="mt-10"><Overview level={member.level} rankName={rank.name} completedMissions={completedMissions} nextReward={LEVEL_REWARDS.find((reward) => reward.level > member.level)} /></div>

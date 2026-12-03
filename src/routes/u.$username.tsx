@@ -4,13 +4,12 @@ import { PageShell } from "@/components/PageShell";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
-import { User as UserIcon, UserPlus, UserCheck, MessageSquare, Loader2 } from "lucide-react";
+import { UserPlus, UserCheck, MessageSquare, Loader2 } from "lucide-react";
 import { RankBadge, RANK_PRIORITY, type RankSlug } from "@/components/RankBadge";
 import { FollowersDialog } from "@/components/FollowersDialog";
-import { PremiumName, PremiumAvatarRing } from "@/components/PremiumName";
+import { PremiumName } from "@/components/PremiumName";
 import { ReportMenu } from "@/components/ReportMenu";
-import { MembershipBanner } from "@/components/MembershipBanner";
-import { rewardById } from "@/lib/cosmetics";
+import { CosmeticAvatar, CosmeticBanner } from "@/components/ProfileCosmetics";
 import { LevelCard } from "@/components/LevelCard";
 
 export const Route = createFileRoute("/u/$username")({
@@ -35,6 +34,7 @@ type Profile = {
   banner_url: string | null;
   equipped_frame: string | null;
   equipped_background: string | null;
+  equipped_avatar: string | null;
 };
 
 function PublicProfilePage() {
@@ -54,7 +54,7 @@ function PublicProfilePage() {
   const load = async () => {
     const { data: prof } = await supabase
       .from("profiles")
-      .select("id, username, bio, avatar_url, banner_url, equipped_frame, equipped_background")
+      .select("id, username, bio, avatar_url, banner_url, equipped_frame, equipped_background, equipped_avatar")
       .ilike("username", username)
       .maybeSingle();
     if (!prof) {
@@ -185,11 +185,8 @@ function PublicProfilePage() {
       <section className="pb-20">
         {/* Banner */}
         <div className="relative">
-          <div
-            className="h-48 sm:h-64 w-full bg-gradient-to-br from-neon-purple/40 via-neon-blue/30 to-neon-cyan/40 relative overflow-hidden"
-            style={profile.banner_url ? { backgroundImage: `url(${profile.banner_url})`, backgroundSize: "cover", backgroundPosition: "center" } : rewardById(profile.equipped_background) ? { background: rewardById(profile.equipped_background)!.style } : undefined}
-          >
-            {!profile.banner_url && !profile.equipped_background && (roles.includes("plus") ? <MembershipBanner plan="plus" /> : (roles.includes("premium") || roles.includes("founder")) ? <MembershipBanner plan="premium" /> : null)}
+          <div className="h-48 sm:h-64 w-full relative overflow-hidden">
+            <CosmeticBanner id={profile.equipped_background} legacy={profile.banner_url} plan={roles.includes("plus") ? "plus" : roles.includes("premium") || roles.includes("founder") ? "premium" : "free"} />
             <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
           </div>
         </div>
@@ -199,17 +196,7 @@ function PublicProfilePage() {
           <div className={`glass rounded-2xl p-6 sm:p-8 ${isPrem ? "border-2 border-[#fbbf24]/60 shadow-[0_0_28px_rgba(251,191,36,0.25)]" : "neon-border"}`}>
             <div className="flex flex-col sm:flex-row items-start gap-6">
               <div className="-mt-20 shrink-0">
-                <div className="rounded-full p-1" style={rewardById(profile.equipped_frame) ? { background: rewardById(profile.equipped_frame)!.style } : undefined}>
-                <PremiumAvatarRing premium={isPrem} plus={isPlus}>
-                  <div className="h-28 w-28 rounded-full bg-gradient-neon flex items-center justify-center overflow-hidden shadow-neon-purple ring-4 ring-background">
-                    {profile.avatar_url ? (
-                      <img src={profile.avatar_url} alt={profile.username} className="h-full w-full object-cover" />
-                    ) : (
-                      <UserIcon className="h-14 w-14 text-primary-foreground" />
-                    )}
-                  </div>
-                </PremiumAvatarRing>
-                </div>
+                <CosmeticAvatar avatar={profile.equipped_avatar} frame={profile.equipped_frame ?? (isPlus ? "membership-plus-frame" : isPrem ? "membership-premium-frame" : null)} legacy={profile.avatar_url} name={profile.username} />
               </div>
 
               <div className="flex-1 min-w-0">

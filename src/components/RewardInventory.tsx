@@ -27,7 +27,7 @@ export function RewardInventory({ userId, equipped, onEquip }: { userId: string;
     const key = r.kind === "frame" ? "equipped_frame" : r.kind === "avatar" ? "equipped_avatar" : "equipped_background";
     const next = { ...equipped, [key]: equipped[key] === r.id ? null : r.id };
     setBusy(r.id);
-    const { error } = await supabase.from("profiles").update({ [key]: next[key] }).eq("id", userId);
+    const { error } = await supabase.from("profiles").update({ [key]: next[key] } as Partial<Equipped>).eq("id", userId);
     setBusy(null);
     if (error) return toast.error(error.message);
     onEquip(next); toast.success(next[key] ? `${r.name} equipado` : "Recompensa quitada");

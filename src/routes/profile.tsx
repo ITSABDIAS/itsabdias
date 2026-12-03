@@ -5,11 +5,13 @@ import { SectionTitle } from "@/components/SectionTitle";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
-import { User as UserIcon, Save, Shield, Pencil, X, ExternalLink, Upload, Loader2, LogOut } from "lucide-react";
+import { User as UserIcon, Save, Shield, Pencil, X, ExternalLink, Loader2, LogOut } from "lucide-react";
 import { RankBadge, RANK_PRIORITY, type RankSlug } from "@/components/RankBadge";
 import { RankGuide } from "@/components/RankGuide";
 import { FollowersDialog } from "@/components/FollowersDialog";
 import { LevelCard } from "@/components/LevelCard";
+import { RewardInventory } from "@/components/RewardInventory";
+import { CosmeticAvatar, CosmeticBanner, type Equipped } from "@/components/ProfileCosmetics";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({
@@ -34,7 +36,7 @@ function ProfilePage() {
   const sortedRoles = [...roles].sort((a, b) => RANK_PRIORITY.indexOf(a) - RANK_PRIORITY.indexOf(b));
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState<null | "avatar" | "banner">(null);
+  const [equipped, setEquipped] = useState<Equipped>({ equipped_avatar: null, equipped_frame: null, equipped_background: null });
   const [activitySec, setActivitySec] = useState(0);
   const [projectCount, setProjectCount] = useState(0);
   const [aiProjectCount, setAiProjectCount] = useState(0);
@@ -51,7 +53,7 @@ function ProfilePage() {
     }
     (async () => {
       const [{ data: profile }, { data: rs }, { data: activity }, { count: pCount }, { count: aiCount }, projIds, { count: fwers }, { count: fwing }] = await Promise.all([
-        supabase.from("profiles").select("username, bio, avatar_url, banner_url").eq("id", user.id).maybeSingle(),
+        supabase.from("profiles").select("username, bio, avatar_url, banner_url, equipped_avatar, equipped_frame, equipped_background").eq("id", user.id).maybeSingle(),
         supabase.from("user_roles").select("role").eq("user_id", user.id),
         supabase.from("user_activity").select("total_seconds").eq("user_id", user.id).maybeSingle(),
         supabase.from("projects").select("id", { count: "exact", head: true }).eq("user_id", user.id),
@@ -64,7 +66,8 @@ function ProfilePage() {
         setUsername(profile.username ?? "");
         setBio(profile.bio ?? "");
         setAvatarUrl(profile.avatar_url ?? "");
-        setBannerUrl((profile as any).banner_url ?? "");
+        setBannerUrl(profile.banner_url ?? "");
+        setEquipped({ equipped_avatar: profile.equipped_avatar, equipped_frame: profile.equipped_frame, equipped_background: profile.equipped_background });
       }
       setRoles((rs ?? []).map((r: any) => r.role));
       setActivitySec((activity as any)?.total_seconds ?? 0);
@@ -84,27 +87,6 @@ function ProfilePage() {
     })();
   }, [user, authLoading, nav]);
 
-  const handleUpload = async (file: File, kind: "avatar" | "banner") => {
-    if (!user) return;
-    if (file.size > 4 * 1024 * 1024) return toast.error("Máximo 4 MB");
-    setUploading(kind);
-    const ext = file.name.split(".").pop() || "jpg";
-    const path = `profile/${user.id}/${kind}-${Date.now()}.${ext}`;
-    const { error } = await supabase.storage.from("project-images").upload(path, file, {
-      cacheControl: "3600",
-      upsert: false,
-    });
-    if (error) {
-      setUploading(null);
-      return toast.error(error.message);
-    }
-    const { data: pub } = supabase.storage.from("project-images").getPublicUrl(path);
-    if (kind === "avatar") setAvatarUrl(pub.publicUrl);
-    else setBannerUrl(pub.publicUrl);
-    setUploading(null);
-    toast.success("Imagen cargada — recuerda guardar");
-  };
-
   const save = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
@@ -115,8 +97,6 @@ function ProfilePage() {
       .update({
         username: username.trim(),
         bio: bio.trim() || null,
-        avatar_url: avatarUrl.trim() || null,
-        banner_url: bannerUrl.trim() || null,
       })
       .eq("id", user.id);
     setSaving(false);
@@ -137,11 +117,8 @@ function ProfilePage() {
 
   return (
     <PageShell>
-      {/* Banner */}
-      <div
-        className="h-48 sm:h-64 w-full bg-gradient-to-br from-neon-purple/40 via-neon-blue/30 to-neon-cyan/40 relative overflow-hidden"
-        style={bannerUrl ? { backgroundImage: `url(${bannerUrl})`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}
-      >
+      <div className="h-48 sm:h-64 w-full relative overflow-hidden">
+        <CosmeticBanner id={equipped.equipped_background} legacy={bannerUrl} />
         <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent" />
       </div>
 
@@ -151,13 +128,7 @@ function ProfilePage() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row items-start gap-6">
               <div className="relative -mt-20 shrink-0">
-                <div className="h-28 w-28 rounded-full bg-gradient-neon flex items-center justify-center overflow-hidden shadow-neon-purple ring-4 ring-background">
-                  {avatarUrl ? (
-                    <img src={avatarUrl} alt={username} className="h-full w-full object-cover" />
-                  ) : (
-                    <UserIcon className="h-14 w-14 text-primary-foreground" />
-                  )}
-                </div>
+                <CosmeticAvatar avatar={equipped.equipped_avatar} frame={equipped.equipped_frame} legacy={avatarUrl} name={username} />
               </div>
 
               <div className="flex-1 min-w-0">
@@ -220,55 +191,7 @@ function ProfilePage() {
                   </button>
                 </div>
 
-                {/* Banner upload */}
-                <div>
-                  <label className="text-xs font-mono uppercase tracking-widest text-neon-cyan">Banner</label>
-                  <div className="mt-2 flex items-center gap-3">
-                    <div
-                      className="h-20 w-40 rounded-md bg-input/40 border border-border bg-cover bg-center"
-                      style={bannerUrl ? { backgroundImage: `url(${bannerUrl})` } : undefined}
-                    />
-                    <label className="cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-md border border-neon-cyan/40 text-neon-cyan text-xs hover:bg-neon-cyan/10">
-                      {uploading === "banner" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
-                      Subir
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="hidden"
-                        onChange={(e) => e.target.files?.[0] && handleUpload(e.target.files[0], "banner")}
-                      />
-                    </label>
-                    {bannerUrl && (
-                      <button type="button" onClick={() => setBannerUrl("")} className="text-xs text-muted-foreground hover:text-destructive">
-                        Quitar
-                      </button>
-                    )}
-                  </div>
-                </div>
-
-                {/* Avatar upload */}
-                <div>
-                  <label className="text-xs font-mono uppercase tracking-widest text-neon-cyan">Foto de perfil</label>
-                  <div className="mt-2 flex items-center gap-3">
-                    <div className="h-16 w-16 rounded-full bg-input/40 border border-border overflow-hidden flex items-center justify-center">
-                      {avatarUrl ? (
-                        <img src={avatarUrl} alt="" className="h-full w-full object-cover" />
-                      ) : (
-                        <UserIcon className="h-6 w-6 text-muted-foreground" />
-                      )}
-                    </div>
-                    <label className="cursor-pointer inline-flex items-center gap-2 px-3 py-2 rounded-md border border-neon-cyan/40 text-neon-cyan text-xs hover:bg-neon-cyan/10">
-                      {uploading === "avatar" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
-                      Subir
-                      <input
-                        type="file"
-                        accept="image/*"
-                        className="hidden"
-                        onChange={(e) => e.target.files?.[0] && handleUpload(e.target.files[0], "avatar")}
-                      />
-                    </label>
-                  </div>
-                </div>
+                {user && <RewardInventory userId={user.id} equipped={equipped} onEquip={setEquipped} />}
 
                 <div>
                   <label className="text-xs font-mono uppercase tracking-widest text-neon-cyan">Nombre de usuario</label>

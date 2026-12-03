@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { LEVEL_REWARDS_FULL, type LevelReward } from "@/lib/cosmetics";
 
-const KIND_LABEL = { frame: "Marco de perfil", background: "Fondo de perfil", rare: "Objeto raro" } as const;
-const KIND_ICON = { frame: Square, background: ImageIcon, rare: Gem } as const;
+const KIND_LABEL = { frame: "Marco de perfil", background: "Fondo de perfil", rare: "Objeto raro", avatar: "Avatar" } as const;
+const KIND_ICON = { frame: Square, background: ImageIcon, rare: Gem, avatar: Gem } as const;
 
 export function LevelTrack({ userId, level }: { userId: string; level: number }) {
   const [equipped, setEquipped] = useState<{ frame: string | null; background: string | null }>({ frame: null, background: null });

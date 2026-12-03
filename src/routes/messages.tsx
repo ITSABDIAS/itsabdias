@@ -5,7 +5,7 @@ import { SectionTitle } from "@/components/SectionTitle";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
-import { Send, MessageSquare, Loader2, User as UserIcon, ArrowLeft } from "lucide-react";
+import { Send, MessageSquare, Loader2, User as UserIcon, ArrowLeft, Search, CheckCheck, Check } from "lucide-react";
 import { RankBadge, topRank, type RankSlug } from "@/components/RankBadge";
 import { useUserRoles } from "@/hooks/useUserRoles";
 import { PremiumName, PremiumAvatarRing } from "@/components/PremiumName";
@@ -64,6 +64,7 @@ function MessagesPage() {
   const [draft, setDraft] = useState("");
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
+  const [query, setQuery] = useState("");
   const bottomRef = useRef<HTMLDivElement>(null);
 
   // Redirect when not authed
@@ -191,6 +192,7 @@ function MessagesPage() {
     setSending(false);
     if (error) return toast.error(error.message);
     setDraft("");
+    setMessages((prev) => [...prev, { id: crypto.randomUUID(), conversation_id: activeConv.id, sender_id: user.id, recipient_id: recipient, content: txt, read_at: null, created_at: new Date().toISOString() }]);
   };
 
   if (authLoading || !user) {
@@ -200,13 +202,14 @@ function MessagesPage() {
   return (
     <PageShell>
       <section className="py-12 px-4 sm:px-6">
-        <SectionTitle eyebrow="// direct.messages" title="Mensajes privados" subtitle="Conecta en tiempo real con la comunidad." />
+        <SectionTitle eyebrow="// direct.messages" title="Mensajes privados" subtitle="Busca chats, revisa si leyeron tus mensajes y envía con Enter." />
 
         <div className="mx-auto max-w-6xl mt-6 glass rounded-2xl neon-border overflow-hidden grid md:grid-cols-[320px_1fr] min-h-[70vh]">
           {/* Sidebar */}
           <aside className={`border-r border-border/60 ${activeId ? "hidden md:flex" : "flex"} flex-col`}>
             <div className="p-4 border-b border-border/60">
               <h3 className="font-display font-bold text-sm uppercase tracking-widest text-neon-cyan">// chats</h3>
+              <label className="mt-3 flex items-center gap-2 rounded-md bg-secondary/40 px-3 py-2"><Search className="h-4 w-4 text-muted-foreground" /><input aria-label="Buscar chats" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar persona..." className="w-full bg-transparent text-sm outline-none" /></label>
             </div>
             {loading ? (
               <div className="p-6 text-center text-muted-foreground"><Loader2 className="inline animate-spin" /></div>
@@ -217,7 +220,7 @@ function MessagesPage() {
               </div>
             ) : (
               <ul className="flex-1 overflow-y-auto">
-                {convs.map((c) => {
+                {convs.filter((c) => (profiles.get(c.user1_id === user.id ? c.user2_id : c.user1_id)?.username ?? "").toLowerCase().includes(query.trim().toLowerCase())).map((c) => {
                   const otherId = c.user1_id === user.id ? c.user2_id : c.user1_id;
                   const prof = profiles.get(otherId);
                   const unread = unreadByConv.get(c.id) ?? 0;
@@ -293,10 +296,14 @@ function MessagesPage() {
                 </header>
 
                 <div className="flex-1 overflow-y-auto p-4 space-y-2 bg-background/30">
-                  {messages.map((m) => {
+                  {messages.map((m, i) => {
                     const mine = m.sender_id === user.id;
+                    const day = new Date(m.created_at).toDateString();
+                    const newDay = i === 0 || new Date(messages[i - 1].created_at).toDateString() !== day;
                     return (
-                      <div key={m.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
+                      <div key={m.id}>
+                      {newDay && <div className="my-3 text-center text-[11px] text-muted-foreground">{new Date(m.created_at).toLocaleDateString([], { weekday: "long", day: "numeric", month: "short" })}</div>}
+                      <div className={`flex ${mine ? "justify-end" : "justify-start"}`}>
                         <div className={`max-w-[80%] px-3.5 py-2 rounded-2xl text-sm whitespace-pre-wrap break-words ${
                           mine
                             ? "bg-gradient-to-br from-neon-purple to-neon-blue text-primary-foreground rounded-br-sm shadow-neon-purple"
@@ -305,8 +312,10 @@ function MessagesPage() {
                           {m.content}
                           <div className={`mt-1 text-[10px] opacity-70 ${mine ? "text-right" : ""}`}>
                             {new Date(m.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                            {mine && (m.read_at ? <CheckCheck aria-label="Leído" className="ml-1 inline h-3 w-3" /> : <Check aria-label="Enviado" className="ml-1 inline h-3 w-3" />)}
                           </div>
                         </div>
+                      </div>
                       </div>
                     );
                   })}
@@ -314,12 +323,15 @@ function MessagesPage() {
                 </div>
 
                 <form onSubmit={send} className="p-3 border-t border-border/60 flex gap-2">
-                  <input
+                  <textarea
+                    rows={1}
+                    aria-label="Mensaje"
                     value={draft}
                     onChange={(e) => setDraft(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); e.currentTarget.form?.requestSubmit(); } }}
                     maxLength={4000}
                     placeholder="Escribe un mensaje..."
-                    className="flex-1 bg-secondary/40 rounded-full px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-neon-cyan/40"
+                    className="flex-1 resize-none max-h-32 bg-secondary/40 rounded-2xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-neon-cyan/40"
                   />
                   <button
                     type="submit"

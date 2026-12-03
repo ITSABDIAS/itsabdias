@@ -39,7 +39,7 @@ export const MEMBERSHIP_REWARDS: Cosmetic[] = (["premium", "plus"] as const).fla
   style: plan === "plus" ? "var(--gradient-neon)" : "var(--gradient-gold)",
 })));
 export const PASS_REWARDS: Cosmetic[] = Array.from({ length: 10 }, (_, i) => (["free", "elite"] as const).map((track) => {
-  const tier = i + 1; const kind = tier % 3 === 1 ? "avatar" : tier % 3 === 2 ? "background" : "frame";
+  const tier = i + 1; const kind: RewardKind = tier % 3 === 1 ? "avatar" : tier % 3 === 2 ? "background" : "frame";
   return { id: `pass-${track}-${kind === "background" ? "bg" : kind}-${tier}`, level: 1, kind, source: "pass" as const, track, tier,
     name: `${track === "elite" ? "Élite" : "Operación"} ${["Centinela", "Horizonte", "Órbita", "Piloto", "Eclipse", "Corona", "Soberano", "Portal", "Prime", "Leyenda"][i]}`,
     image: kind === "avatar" ? [sentinel, pilot, prime][Math.floor(i / 3) % 3] : undefined,
