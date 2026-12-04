@@ -170,19 +170,21 @@ function NotificationsPage() {
           ) : (
             <ul className="space-y-3">
               {items.map((n) => {
-                const isUpdate = n.type === "update";
+                const isUpdate = n.type === "update" || /actualizaci[oó]n/i.test(n.title ?? "");
                 const inner = isUpdate ? (
                   <div className="notif-update relative overflow-hidden rounded-xl p-6 sm:p-7">
-                    <div aria-hidden className="banner-sweep absolute inset-0 opacity-40" />
+                    <div aria-hidden className="notif-gold-grid absolute inset-0" />
+                    <div aria-hidden className="banner-sweep absolute inset-0 opacity-50" />
+                    <div aria-hidden className="absolute inset-x-0 top-0 h-[2px]" style={{ background: "var(--gradient-gold)" }} />
                     <div className="relative flex items-start gap-4">
                       <Sparkles className="h-10 w-10 shrink-0 text-premium" />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="font-display text-xs font-bold tracking-[0.3em] text-premium">NUEVA ACTUALIZACIÓN</span>
+                          <span className="font-display text-xs font-bold tracking-[0.3em] notif-gold-text">⚡ NUEVA ACTUALIZACIÓN</span>
                           {!n.read && <span className="h-2 w-2 rounded-full bg-premium animate-glow-pulse" />}
                           <span className="ml-auto text-xs text-muted-foreground">{timeAgo(n.created_at)}</span>
                         </div>
-                        <h4 className="mt-2 font-display text-xl font-bold text-premium sm:text-2xl">{n.title}</h4>
+                        <h4 className="mt-2 font-display text-2xl font-black notif-gold-text sm:text-3xl">{n.title}</h4>
                         {n.body && <p className="mt-2 text-foreground/85">{n.body}</p>}
                         <div className="mt-4 flex gap-2">
                           {!n.read && <button onClick={(e) => { e.preventDefault(); e.stopPropagation(); markRead(n.id); }} className="rounded-md border border-premium/50 px-3 py-1 text-xs text-premium">Marcar leída</button>}

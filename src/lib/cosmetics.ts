@@ -2,6 +2,11 @@
 import sentinel from "@/assets/avatar-sentinel.jpg";
 import pilot from "@/assets/avatar-pilot.jpg";
 import prime from "@/assets/avatar-prime.jpg";
+import oracle from "@/assets/avatar-oracle.jpg";
+import mech from "@/assets/avatar-mech.jpg";
+import hacker from "@/assets/avatar-hacker.jpg";
+import dragon from "@/assets/avatar-dragon.jpg";
+import ronin from "@/assets/avatar-ronin.jpg";
 import type { MembershipPlan } from "./membership";
 export type RewardKind = "frame" | "background" | "rare" | "avatar";
 export type LevelReward = { level: number; id: string; kind: RewardKind; name: string; style: string };
@@ -31,7 +36,12 @@ export type Cosmetic = LevelReward & { image?: string; source?: "level" | "membe
 export const AVATAR_REWARDS: Cosmetic[] = [
   { id: "avatar-sentinel", level: 1, name: "Centinela NEXUS", kind: "avatar", image: sentinel, style: "var(--gradient-neon)" },
   { id: "avatar-pilot", level: 10, name: "Piloto Cyber", kind: "avatar", image: pilot, style: "var(--gradient-plus)" },
+  { id: "avatar-oracle", level: 5, name: "Oráculo IA", kind: "avatar", image: oracle, style: "var(--gradient-plus)" },
+  { id: "avatar-hacker", level: 15, name: "Hacker Fantasma", kind: "avatar", image: hacker, style: "var(--gradient-neon)" },
+  { id: "avatar-mech", level: 20, name: "Mecha Titán", kind: "avatar", image: mech, style: "var(--gradient-plus)" },
   { id: "avatar-prime", level: 30, name: "Soberano Prime", kind: "avatar", image: prime, style: "var(--gradient-neon)" },
+  { id: "avatar-ronin", level: 40, name: "Ronin Neón", kind: "avatar", image: ronin, style: "var(--gradient-neon)" },
+  { id: "avatar-dragon", level: 50, name: "Dragón Cuántico", kind: "avatar", image: dragon, style: "var(--gradient-plus)" },
 ];
 export const MEMBERSHIP_REWARDS: Cosmetic[] = (["premium", "plus"] as const).flatMap((plan) => (["background", "frame"] as const).map((kind) => ({
   id: `membership-${plan}-${kind === "background" ? "banner" : "frame"}`, level: 1, kind, plan, source: "membership" as const,
@@ -42,7 +52,7 @@ export const PASS_REWARDS: Cosmetic[] = Array.from({ length: 10 }, (_, i) => (["
   const tier = i + 1; const kind: RewardKind = tier % 3 === 1 ? "avatar" : tier % 3 === 2 ? "background" : "frame";
   return { id: `pass-${track}-${kind === "background" ? "bg" : kind}-${tier}`, level: 1, kind, source: "pass" as const, track, tier,
     name: `${track === "elite" ? "Élite" : "Operación"} ${["Centinela", "Horizonte", "Órbita", "Piloto", "Eclipse", "Corona", "Soberano", "Portal", "Prime", "Leyenda"][i]}`,
-    image: kind === "avatar" ? [sentinel, pilot, prime][Math.floor(i / 3) % 3] : undefined,
+    image: kind === "avatar" ? [sentinel, pilot, prime, oracle, mech, hacker, ronin, dragon][Math.floor(i / 3) + (track === "elite" ? 4 : 0)] : undefined,
     style: track === "elite" ? "var(--gradient-gold)" : "var(--gradient-neon)",
   };
 })).flat();
