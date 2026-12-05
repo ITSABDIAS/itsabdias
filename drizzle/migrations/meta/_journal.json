@@ -64,6 +64,13 @@
       "when": 1796346678099,
       "tag": "0008_migration",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796442375755,
+      "tag": "0009_plus_exclusive_avatar",
+      "breakpoints": true
     }
   ]
 }

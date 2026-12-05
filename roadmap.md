@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Crear y verificar avatar exclusivo y marco mejorado de Plus; anunciar la actualización.
+
 - [x] Reunir banners, avatares y marcos desbloqueados en Editar perfil y proteger la retirada de subidas.
 - [x] Añadir pase NEXUS gratis y exclusivo para Premium/Plus, con recompensas reales y misiones.
 - [x] Mejorar búsqueda, lectura y envío de mensajes; verificar y anunciar la entrega.

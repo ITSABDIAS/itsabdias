@@ -38,9 +38,10 @@ export function PremiumAvatarRing({
 }) {
   if (plus) return (
     <div className={`prime-frame ${className}`}>
-      <span className="prime-crown" />
-      <span className="prime-wing" style={{ left: -30 }} />
-      <span className="prime-wing" style={{ right: -30, transform: "scaleX(-1)" }} />
+      <span aria-hidden="true" className="prime-crown" />
+      <span aria-hidden="true" className="prime-wing prime-wing-left" />
+      <span aria-hidden="true" className="prime-wing prime-wing-right" />
+      <span aria-hidden="true" className="prime-gem" />
       <div className="relative z-[1]">{children}</div>
     </div>
   );

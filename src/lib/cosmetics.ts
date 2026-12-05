@@ -7,6 +7,7 @@ import mech from "@/assets/avatar-mech.jpg";
 import hacker from "@/assets/avatar-hacker.jpg";
 import dragon from "@/assets/avatar-dragon.jpg";
 import ronin from "@/assets/avatar-ronin.jpg";
+import plusSovereign from "@/assets/nexus-plus-sovereign.png.asset.json";
 import type { MembershipPlan } from "./membership";
 export type RewardKind = "frame" | "background" | "rare" | "avatar";
 export type LevelReward = { level: number; id: string; kind: RewardKind; name: string; style: string };
@@ -48,6 +49,7 @@ export const MEMBERSHIP_REWARDS: Cosmetic[] = (["premium", "plus"] as const).fla
   name: `${kind === "background" ? "Banner" : "Marco"} ${plan === "plus" ? "Prime Azul Plus" : "Dorado Premium"}`,
   style: plan === "plus" ? "var(--gradient-neon)" : "var(--gradient-gold)",
 })));
+MEMBERSHIP_REWARDS.push({ id: "membership-plus-avatar", level: 1, kind: "avatar", plan: "plus", source: "membership", name: "Soberano NEXUS Plus", image: plusSovereign.url, style: "var(--gradient-neon)" });
 export const PASS_REWARDS: Cosmetic[] = Array.from({ length: 10 }, (_, i) => (["free", "elite"] as const).map((track) => {
   const tier = i + 1; const kind: RewardKind = tier % 3 === 1 ? "avatar" : tier % 3 === 2 ? "background" : "frame";
   return { id: `pass-${track}-${kind === "background" ? "bg" : kind}-${tier}`, level: 1, kind, source: "pass" as const, track, tier,

@@ -40,9 +40,9 @@ export function RewardInventory({ userId, equipped, onEquip }: { userId: string;
     {loading ? <Loader2 className="animate-spin" /> : <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       {items.filter(r => r.kind === tab).map(r => { const on = Object.values(equipped).includes(r.id); return <article key={r.id} className={`rounded-md border p-3 ${on ? "border-neon-cyan" : "border-border"}`}>
         <div className="relative flex h-28 items-center justify-center overflow-hidden rounded-md bg-secondary">
-          {r.kind === "background" ? <CosmeticBanner id={r.id} /> : <CosmeticAvatar name={r.name} avatar={r.kind === "avatar" ? r.id : "avatar-sentinel"} frame={r.kind === "frame" ? r.id : null} size="small" />}
+          {r.kind === "background" ? <CosmeticBanner id={r.id} /> : <CosmeticAvatar name={r.name} avatar={r.kind === "avatar" ? r.id : r.plan === "plus" ? "membership-plus-avatar" : "avatar-sentinel"} frame={r.kind === "frame" ? r.id : null} size="medium" />}
         </div>
-        <p className="mt-2 min-h-10 text-sm font-semibold">{r.name}</p><p className="text-xs text-muted-foreground">{r.source === "membership" ? "Membresía especial" : r.source === "pass" ? `Pase · Etapa ${r.tier}` : `Nivel ${r.level}`}</p>
+        <p className="mt-2 min-h-10 text-sm font-semibold">{r.name}</p><p className="text-xs text-muted-foreground">{r.source === "membership" ? r.plan === "plus" ? "Exclusivo Plus" : "Membresía especial" : r.source === "pass" ? `Pase · Etapa ${r.tier}` : `Nivel ${r.level}`}</p>
         <Button type="button" size="sm" variant={on ? "default" : "outline"} className="mt-2 w-full" disabled={busy !== null} onClick={() => void equip(r)}>{on ? <Check /> : null}{on ? "Equipado" : "Equipar"}</Button>
       </article>; })}
     </div>}

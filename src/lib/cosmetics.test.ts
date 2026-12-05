@@ -27,4 +27,11 @@ describe("identidad y pase", () => {
     expect(cosmeticUnlocked(MEMBERSHIP_REWARDS[3], 100, 20, "premium")).toBe(false);
     expect(cosmeticUnlocked(MEMBERSHIP_REWARDS[3], 1, 0, "plus")).toBe(true);
   });
+  it("el avatar exclusivo solo se desbloquea con Plus, sin exigir niveles ni misiones", () => {
+    const avatar = MEMBERSHIP_REWARDS.find(r => r.id === "membership-plus-avatar");
+    if (!avatar) throw new Error("Falta el avatar Plus");
+    expect(cosmeticUnlocked(avatar, 100, 100, "free")).toBe(false);
+    expect(cosmeticUnlocked(avatar, 100, 100, "premium")).toBe(false);
+    expect(cosmeticUnlocked(avatar, 1, 0, "plus")).toBe(true);
+  });
 });
