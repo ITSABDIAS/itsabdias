@@ -304,6 +304,33 @@ export type Database = {
         }
         Relationships: []
       }
+      academy_study_sessions: {
+        Row: {
+          lesson_id: string
+          started_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          lesson_id: string
+          started_at?: string
+          user_id: string
+        }
+        Update: {
+          lesson_id?: string
+          started_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "academy_study_sessions_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "academy_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ai_conversations: {
         Row: {
           created_at: string
@@ -1997,6 +2024,7 @@ export type Database = {
         Returns: Json
       }
       academy_enroll: { Args: { _course_id: string }; Returns: undefined }
+      academy_start_lesson: { Args: { _lesson_id: string }; Returns: string }
       check_rank_unlocks: {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"][]

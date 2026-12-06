@@ -52,7 +52,7 @@ export function LevelCard({ userId, isStaff, own }: { userId: string; isStaff: b
         </div>
       )}
 
-      {isStaff && (
+      {isStaff && own && (
         <div className="pt-4 border-t border-border">
           <h4 className="font-display font-bold mb-3 flex items-center gap-2"><Shield className="h-4 w-4 text-neon-cyan" /> Nivel de Staff</h4>
           <Progress icon={<Shield className="h-5 w-5" />} level={s.level} pct={s.pct} xp={d.staff_xp} next={s.next} title={staffTitle(s.level)} color="#22d3ee" />

@@ -71,6 +71,13 @@
       "when": 1796442375755,
       "tag": "0009_plus_exclusive_avatar",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796515971652,
+      "tag": "0010_protect_private_progress_and_academy",
+      "breakpoints": true
     }
   ]
 }

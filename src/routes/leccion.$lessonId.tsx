@@ -53,6 +53,8 @@ function LessonPage() {
       setCourse((c ?? null) as any);
       setAll((ls ?? []) as any);
       if (user) {
+        const { error: startError } = await supabase.rpc("academy_start_lesson", { _lesson_id: l.id });
+        if (startError && !cancel) toast.error(startError.message);
         const { data: p } = await supabase.from("academy_lesson_progress").select("id").eq("user_id", user.id).eq("lesson_id", l.id).maybeSingle();
         if (!cancel) setDone(!!p);
       }
