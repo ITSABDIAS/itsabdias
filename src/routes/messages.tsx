@@ -19,6 +19,11 @@ export const Route = createFileRoute("/messages")({
   },
   head: () => ({
     meta: [
+      { property: "og:title", content: "Mensajes — ItsaBDias" },
+      { property: "og:description", content: "Chats privados con la comunidad ItsaBDias." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },
       { title: "Mensajes — ItsaBDias" },
       { name: "description", content: "Chats privados con la comunidad ItsaBDias." },
     ],

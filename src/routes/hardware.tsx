@@ -7,6 +7,8 @@ import { TutorialsSection } from "@/components/TutorialsSection";
 export const Route = createFileRoute("/hardware")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Hardware & PCs — ItsaBDias" },
       { name: "description", content: "CPUs, GPUs, RAM, SSD, guías de compra, builds gamer y optimización de rendimiento." },
       { property: "og:title", content: "Hardware & PCs — ItsaBDias" },

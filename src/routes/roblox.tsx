@@ -19,6 +19,8 @@ import { TutorialsSection } from "@/components/TutorialsSection";
 export const Route = createFileRoute("/roblox")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Roblox Studio — ItsaBDias" },
       {
         name: "description",

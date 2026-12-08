@@ -10,7 +10,13 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/configuracion")({
-  head: () => ({ meta: [{ title: "Admin · Configuración — ItsaBDias" }] }),
+  head: () => ({ meta: [
+      { name: "description", content: "Área de Admin · Configuración de la comunidad ITSABDIAS." },
+      { property: "og:title", content: "Admin · Configuración — ItsaBDias" },
+      { property: "og:description", content: "Área de Admin · Configuración de la comunidad ITSABDIAS." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },{ title: "Admin · Configuración — ItsaBDias" }] }),
   component: AdminConfigPage,
 });
 

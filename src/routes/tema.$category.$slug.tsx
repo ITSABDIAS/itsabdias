@@ -17,8 +17,17 @@ export const Route = createFileRoute("/tema/$category/$slug")({
           { name: "description", content: loaderData.topic.intro },
           { property: "og:title", content: loaderData.topic.title },
           { property: "og:description", content: loaderData.topic.intro },
+          { property: "og:type", content: "article" },
+          { name: "twitter:card", content: "summary_large_image" },
         ]
-      : [{ title: "Tema — ItsaBDias" }],
+      : [
+          { title: "Tema — ItsaBDias" },
+          { name: "description", content: "Temas y guías de tecnología de la comunidad ITSABDIAS." },
+          { property: "og:title", content: "Tema — ItsaBDias" },
+          { property: "og:description", content: "Temas y guías de tecnología de la comunidad ITSABDIAS." },
+          { property: "og:type", content: "article" },
+          { name: "twitter:card", content: "summary_large_image" },
+        ],
   }),
   component: TemaPage,
   notFoundComponent: () => (

@@ -1,0 +1,1 @@
+DO $$ DECLARE definition text; BEGIN definition:=pg_get_functiondef('public.staff_program_progress(uuid)'::regprocedure); definition:=replace(definition,'NOT public.is_admin_or_higher(auth.uid())','NOT public.is_moderator_or_higher(auth.uid())'); EXECUTE definition; END $$;

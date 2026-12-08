@@ -8,7 +8,13 @@ import { toast } from "sonner";
 import { Shield, CheckCircle2, Clock, Loader2, Archive } from "lucide-react";
 
 export const Route = createFileRoute("/admin/tickets")({
-  head: () => ({ meta: [{ title: "Admin · Tickets — ItsaBDias" }] }),
+  head: () => ({ meta: [
+      { name: "description", content: "Área de Admin · Tickets de la comunidad ITSABDIAS." },
+      { property: "og:title", content: "Admin · Tickets — ItsaBDias" },
+      { property: "og:description", content: "Área de Admin · Tickets de la comunidad ITSABDIAS." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },{ title: "Admin · Tickets — ItsaBDias" }] }),
   component: AdminTicketsPage,
 });
 

@@ -8,7 +8,13 @@ import { toast } from "sonner";
 import { Shield, Newspaper, Star, EyeOff, Eye, Trash2, Search, Plus, Pencil, Clock, CalendarClock } from "lucide-react";
 
 export const Route = createFileRoute("/admin/noticias")({
-  head: () => ({ meta: [{ title: "Admin · Noticias — ItsaBDias" }] }),
+  head: () => ({ meta: [
+      { name: "description", content: "Área de Admin · Noticias de la comunidad ITSABDIAS." },
+      { property: "og:title", content: "Admin · Noticias — ItsaBDias" },
+      { property: "og:description", content: "Área de Admin · Noticias de la comunidad ITSABDIAS." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },{ title: "Admin · Noticias — ItsaBDias" }] }),
   component: AdminNoticiasPage,
 });
 

@@ -7,6 +7,8 @@ import { TutorialsSection } from "@/components/TutorialsSection";
 export const Route = createFileRoute("/tecnologia")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Tecnología — ItsaBDias" },
       { name: "description", content: "Noticias, IA, hardware, gaming, gadgets y tendencias del futuro." },
       { property: "og:title", content: "Tecnología — ItsaBDias" },

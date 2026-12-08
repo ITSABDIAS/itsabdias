@@ -72,6 +72,8 @@ class SecurityAccessTests(unittest.IsolatedAsyncioTestCase):
 
         courses = await self.context.request.get(self.rest_base + "academy_lessons?select=id,course_id&limit=1", headers=self.headers)
         lessons = await courses.json()
+        self.assertEqual(courses.status, 200)
+        self.assertGreater(len(lessons), 0, "Verify Academy protection against a real published lesson")
         if lessons:
             lesson = lessons[0]
             for table, payload in [

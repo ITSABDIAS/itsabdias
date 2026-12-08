@@ -9,6 +9,10 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/auth")({
   head: () => ({
     meta: [
+      { property: "og:title", content: "Acceso — ItsaBDias" },
+      { property: "og:description", content: "Inicia sesión o crea tu cuenta en la comunidad ItsaBDias." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Acceso — ItsaBDias" },
       { name: "description", content: "Inicia sesión o crea tu cuenta en la comunidad ItsaBDias." },
     ],

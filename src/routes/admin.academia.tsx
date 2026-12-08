@@ -11,7 +11,12 @@ import { LEVELS } from "@/lib/tutorials";
 import { Shield, Sparkles, Star, Loader2, Trash2, Eye, EyeOff, Plus, Search, GraduationCap, Pencil, Save, X } from "lucide-react";
 
 export const Route = createFileRoute("/admin/academia")({
-  head: () => ({ meta: [{ title: "Admin · Academia — ItsaBDias" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+      { name: "description", content: "Área de Admin · Academia de la comunidad ITSABDIAS." },
+      { property: "og:title", content: "Admin · Academia — ItsaBDias" },
+      { property: "og:description", content: "Área de Admin · Academia de la comunidad ITSABDIAS." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },{ title: "Admin · Academia — ItsaBDias" }, { name: "robots", content: "noindex" }] }),
   component: AdminAcademia,
 });
 

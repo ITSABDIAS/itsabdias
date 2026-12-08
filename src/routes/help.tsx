@@ -10,6 +10,10 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/help")({
   head: () => ({
     meta: [
+      { property: "og:title", content: "Centro de Ayuda Tech — ItsaBDias" },
+      { property: "og:description", content: "Pide ayuda sobre programación, IA, PCs, Roblox, software, ingeniería y tecnología." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Centro de Ayuda Tech — ItsaBDias" },
       { name: "description", content: "Pide ayuda sobre programación, IA, PCs, Roblox, software, ingeniería y tecnología." },
     ],

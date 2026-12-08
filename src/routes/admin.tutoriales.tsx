@@ -10,7 +10,13 @@ import { TUTORIAL_CATEGORIES, LEVELS, categoryLabel } from "@/lib/tutorials";
 import { generateTutorials } from "@/lib/tutorials.functions";
 
 export const Route = createFileRoute("/admin/tutoriales")({
-  head: () => ({ meta: [{ title: "Admin · Tutoriales — ItsaBDias" }] }),
+  head: () => ({ meta: [
+      { name: "description", content: "Área de Admin · Tutoriales de la comunidad ITSABDIAS." },
+      { property: "og:title", content: "Admin · Tutoriales — ItsaBDias" },
+      { property: "og:description", content: "Área de Admin · Tutoriales de la comunidad ITSABDIAS." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },{ title: "Admin · Tutoriales — ItsaBDias" }] }),
   component: AdminTutorialesPage,
 });
 

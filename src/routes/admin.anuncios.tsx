@@ -9,7 +9,13 @@ import { createAnnouncement, deactivateAnnouncement, broadcastNotification } fro
 import { Shield, Megaphone, Send, Trash2 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/anuncios")({
-  head: () => ({ meta: [{ title: "Admin · Anuncios — ItsaBDias" }] }),
+  head: () => ({ meta: [
+      { name: "description", content: "Área de Admin · Anuncios de la comunidad ITSABDIAS." },
+      { property: "og:title", content: "Admin · Anuncios — ItsaBDias" },
+      { property: "og:description", content: "Área de Admin · Anuncios de la comunidad ITSABDIAS." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },{ title: "Admin · Anuncios — ItsaBDias" }] }),
   component: AdminAnunciosPage,
 });
 

@@ -7,6 +7,8 @@ import { TutorialsSection } from "@/components/TutorialsSection";
 export const Route = createFileRoute("/gamedev")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Desarrollo de Juegos — ItsaBDias" },
       { name: "description", content: "Unity, Unreal, Godot, diseño de niveles, IA para juegos, arte 2D/3D y publicación." },
       { property: "og:title", content: "Desarrollo de Juegos — ItsaBDias" },

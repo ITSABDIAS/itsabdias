@@ -16,7 +16,8 @@ import { Search, Shield, Crown, Sparkles, Volume2, VolumeX, Ban, PauseCircle, Us
 
 
 export const Route = createFileRoute("/admin/usuarios")({
-  head: () => ({ meta: [{ title: "Admin · Usuarios — ItsaBDias" }, { name: "description", content: "Gestión protegida de usuarios y membresías de ItsaBDias." }, { property: "og:title", content: "Usuarios · Panel ItsaBDias" }, { property: "og:description", content: "Administración de usuarios y membresías." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
+  head: () => ({ meta: [
+      { name: "robots", content: "noindex" },{ title: "Admin · Usuarios — ItsaBDias" }, { name: "description", content: "Gestión protegida de usuarios y membresías de ItsaBDias." }, { property: "og:title", content: "Usuarios · Panel ItsaBDias" }, { property: "og:description", content: "Administración de usuarios y membresías." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }),
   component: AdminUsuariosPage,
 });
 

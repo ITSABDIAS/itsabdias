@@ -11,7 +11,13 @@ import { SANCTION_META } from "@/lib/sanctions";
 
 
 export const Route = createFileRoute("/admin/historial")({
-  head: () => ({ meta: [{ title: "Admin · Historial — ItsaBDias" }] }),
+  head: () => ({ meta: [
+      { name: "description", content: "Área de Admin · Historial de la comunidad ITSABDIAS." },
+      { property: "og:title", content: "Admin · Historial — ItsaBDias" },
+      { property: "og:description", content: "Área de Admin · Historial de la comunidad ITSABDIAS." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },{ title: "Admin · Historial — ItsaBDias" }] }),
   component: AdminHistorialPage,
 });
 

@@ -9,7 +9,13 @@ import { reviewBanRequest } from "@/lib/staffActions";
 import { Shield, Gavel, Check, X, Clock } from "lucide-react";
 
 export const Route = createFileRoute("/admin/bans")({
-  head: () => ({ meta: [{ title: "Admin · Bans permanentes — ItsaBDias" }] }),
+  head: () => ({ meta: [
+      { name: "description", content: "Área de Admin · Bans permanentes de la comunidad ITSABDIAS." },
+      { property: "og:title", content: "Admin · Bans permanentes — ItsaBDias" },
+      { property: "og:description", content: "Área de Admin · Bans permanentes de la comunidad ITSABDIAS." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },{ title: "Admin · Bans permanentes — ItsaBDias" }] }),
   component: AdminBansPage,
 });
 

@@ -11,6 +11,8 @@ import { Search, Sparkles } from "lucide-react";
 export const Route = createFileRoute("/tutoriales")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Tutoriales — ItsaBDias" },
       { name: "description", content: "Todos los tutoriales de ItsaBDias: programación, IA, hardware, gamedev y más." },
       { property: "og:title", content: "Tutoriales — ItsaBDias" },

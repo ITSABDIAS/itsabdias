@@ -9,7 +9,13 @@ import { deleteContent } from "@/lib/staffActions";
 import { Search, Shield, Trash2, FolderKanban } from "lucide-react";
 
 export const Route = createFileRoute("/admin/proyectos")({
-  head: () => ({ meta: [{ title: "Admin · Proyectos — ItsaBDias" }] }),
+  head: () => ({ meta: [
+      { name: "description", content: "Área de Admin · Proyectos de la comunidad ITSABDIAS." },
+      { property: "og:title", content: "Admin · Proyectos — ItsaBDias" },
+      { property: "og:description", content: "Área de Admin · Proyectos de la comunidad ITSABDIAS." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },{ title: "Admin · Proyectos — ItsaBDias" }] }),
   component: AdminProjectsPage,
 });
 

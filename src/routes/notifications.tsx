@@ -10,6 +10,11 @@ import { useAuth } from "@/hooks/useAuth";
 export const Route = createFileRoute("/notifications")({
   head: () => ({
     meta: [
+      { property: "og:title", content: "Notificaciones — ItsaBDias" },
+      { property: "og:description", content: "Centro de notificaciones de tu cuenta ItsaBDias." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },
       { title: "Notificaciones — ItsaBDias" },
       { name: "description", content: "Centro de notificaciones de tu cuenta ItsaBDias." },
     ],

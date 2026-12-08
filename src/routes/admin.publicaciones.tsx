@@ -9,7 +9,13 @@ import { deleteContent } from "@/lib/staffActions";
 import { Search, Shield, Trash2, MessageSquare, BarChart3 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/publicaciones")({
-  head: () => ({ meta: [{ title: "Admin · Publicaciones — ItsaBDias" }] }),
+  head: () => ({ meta: [
+      { name: "description", content: "Área de Admin · Publicaciones de la comunidad ITSABDIAS." },
+      { property: "og:title", content: "Admin · Publicaciones — ItsaBDias" },
+      { property: "og:description", content: "Área de Admin · Publicaciones de la comunidad ITSABDIAS." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },{ title: "Admin · Publicaciones — ItsaBDias" }] }),
   component: AdminPostsPage,
 });
 

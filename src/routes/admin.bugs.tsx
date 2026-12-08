@@ -7,7 +7,12 @@ import { useMyRoles } from "@/hooks/useMyRoles";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/admin/bugs")({
-  head: () => ({ meta: [{ title: "Admin · Reportes de errores — ItsaBDias" }, { name: "robots", content: "noindex" }] }),
+  head: () => ({ meta: [
+      { name: "description", content: "Área de Admin · Reportes de errores de la comunidad ITSABDIAS." },
+      { property: "og:title", content: "Admin · Reportes de errores — ItsaBDias" },
+      { property: "og:description", content: "Área de Admin · Reportes de errores de la comunidad ITSABDIAS." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },{ title: "Admin · Reportes de errores — ItsaBDias" }, { name: "robots", content: "noindex" }] }),
   component: AdminBugs,
 });
 

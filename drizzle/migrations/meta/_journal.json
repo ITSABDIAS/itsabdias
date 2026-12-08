@@ -78,6 +78,13 @@
       "when": 1796515971652,
       "tag": "0010_protect_private_progress_and_academy",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796755163028,
+      "tag": "0011_preserve_staff_training_review_access",
+      "breakpoints": true
     }
   ]
 }

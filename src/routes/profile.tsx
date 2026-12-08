@@ -16,6 +16,11 @@ import { CosmeticAvatar, CosmeticBanner, type Equipped } from "@/components/Prof
 export const Route = createFileRoute("/profile")({
   head: () => ({
     meta: [
+      { property: "og:title", content: "Mi perfil — ItsaBDias" },
+      { property: "og:description", content: "Edita tu perfil de la comunidad ItsaBDias." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },
       { title: "Mi perfil — ItsaBDias" },
       { name: "description", content: "Edita tu perfil de la comunidad ItsaBDias." },
     ],

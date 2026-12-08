@@ -8,6 +8,8 @@ import { ElectricLab } from "@/components/ElectricLab";
 export const Route = createFileRoute("/electricidad")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Electricidad Básica — ItsaBDias" },
       { name: "description", content: "Circuitos, voltaje, corriente, sensores, Arduino, electrónica básica y proyectos DIY." },
       { property: "og:title", content: "Electricidad Básica — ItsaBDias" },

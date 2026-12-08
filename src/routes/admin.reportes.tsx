@@ -25,7 +25,13 @@ import { toast } from "sonner";
 import { aiChat } from "@/lib/ai.functions";
 
 export const Route = createFileRoute("/admin/reportes")({
-  head: () => ({ meta: [{ title: "Admin · Reportes — ItsaBDias" }] }),
+  head: () => ({ meta: [
+      { name: "description", content: "Área de Admin · Reportes de la comunidad ITSABDIAS." },
+      { property: "og:title", content: "Admin · Reportes — ItsaBDias" },
+      { property: "og:description", content: "Área de Admin · Reportes de la comunidad ITSABDIAS." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },{ title: "Admin · Reportes — ItsaBDias" }] }),
   component: AdminReportsPage,
 });
 

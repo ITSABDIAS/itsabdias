@@ -12,7 +12,13 @@ import {
 } from "lucide-react";
 
 export const Route = createFileRoute("/admin/")({
-  head: () => ({ meta: [{ title: "Panel Admin — ItsaBDias" }] }),
+  head: () => ({ meta: [
+      { name: "description", content: "Área de Panel Admin de la comunidad ITSABDIAS." },
+      { property: "og:title", content: "Panel Admin — ItsaBDias" },
+      { property: "og:description", content: "Área de Panel Admin de la comunidad ITSABDIAS." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "robots", content: "noindex" },{ title: "Panel Admin — ItsaBDias" }] }),
   component: AdminDashboard,
 });
 

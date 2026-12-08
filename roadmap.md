@@ -1,7 +1,7 @@
 # Roadmap
 
-- [ ] Reforzar privacidad de membresías, formación y anuncios; proteger progreso y certificados de Academy.
-- [ ] Actualizar dependencias vulnerables, verificar permisos con una cuenta de prueba y anunciar las mejoras comprobadas.
+- [x] Reforzar privacidad de membresías, formación y anuncios; proteger progreso y certificados de Academy.
+- [x] Actualizar dependencias vulnerables, verificar permisos con una cuenta de prueba y anunciar las mejoras comprobadas.
 
 - [x] Crear y verificar avatar exclusivo y marco mejorado de Plus; anunciar la actualización.
 

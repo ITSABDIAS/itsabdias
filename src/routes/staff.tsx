@@ -10,6 +10,10 @@ import { User as UserIcon, Shield, Search, Crown, Users, ArrowRight } from "luci
 export const Route = createFileRoute("/staff")({
   head: () => ({
     meta: [
+      { property: "og:title", content: "Staff & Comunidad — ItsaBDias" },
+      { property: "og:description", content: "Conoce al equipo, administradores y miembros destacados de la comunidad ItsaBDias." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Staff & Comunidad — ItsaBDias" },
       { name: "description", content: "Conoce al equipo, administradores y miembros destacados de la comunidad ItsaBDias." },
     ],
