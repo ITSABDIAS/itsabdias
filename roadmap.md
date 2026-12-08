@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Mejorar el diseño compartido y el inicio, comprobarlo en computadora y móvil y enviar el aviso a todos.
+
 - [x] Reforzar privacidad de membresías, formación y anuncios; proteger progreso y certificados de Academy.
 - [x] Actualizar dependencias vulnerables, verificar permisos con una cuenta de prueba y anunciar las mejoras comprobadas.
 
