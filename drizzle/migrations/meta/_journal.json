@@ -85,6 +85,13 @@
       "when": 1796755163028,
       "tag": "0011_preserve_staff_training_review_access",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796838274984,
+      "tag": "0012_dm_rich_messages",
+      "breakpoints": true
     }
   ]
 }

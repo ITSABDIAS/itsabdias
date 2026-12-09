@@ -560,7 +560,9 @@ export type Database = {
           id: string
           last_message_at: string
           last_message_preview: string | null
+          user1_cleared_at: string | null
           user1_id: string
+          user2_cleared_at: string | null
           user2_id: string
         }
         ComputedFields: never
@@ -569,7 +571,9 @@ export type Database = {
           id?: string
           last_message_at?: string
           last_message_preview?: string | null
+          user1_cleared_at?: string | null
           user1_id: string
+          user2_cleared_at?: string | null
           user2_id: string
         }
         Update: {
@@ -577,7 +581,9 @@ export type Database = {
           id?: string
           last_message_at?: string
           last_message_preview?: string | null
+          user1_cleared_at?: string | null
           user1_id?: string
+          user2_cleared_at?: string | null
           user2_id?: string
         }
         Relationships: []
@@ -588,6 +594,7 @@ export type Database = {
           conversation_id: string
           created_at: string
           id: string
+          kind: string
           read_at: string | null
           recipient_id: string
           sender_id: string
@@ -598,6 +605,7 @@ export type Database = {
           conversation_id: string
           created_at?: string
           id?: string
+          kind?: string
           read_at?: string | null
           recipient_id: string
           sender_id: string
@@ -607,6 +615,7 @@ export type Database = {
           conversation_id?: string
           created_at?: string
           id?: string
+          kind?: string
           read_at?: string | null
           recipient_id?: string
           sender_id?: string
@@ -2030,6 +2039,7 @@ export type Database = {
         Returns: Database["public"]["Enums"]["app_role"][]
       }
       claim_daily_xp: { Args: Record<PropertyKey, never>; Returns: Json }
+      clear_conversation: { Args: { _id: string }; Returns: undefined }
       cosmetic_allowed: {
         Args: { _id: string; _kind: string; _uid: string }
         Returns: boolean
