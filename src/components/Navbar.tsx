@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
@@ -71,11 +70,11 @@ export function Navbar() {
   const desktopLinks = primaryLinks.slice(0, 6);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 site-nav">
+    <header className="fixed top-0 inset-x-0 z-50 glass">
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 sm:px-6 xl:flex xl:justify-between">
         <Link to="/" className="flex items-center gap-2 group shrink-0">
-          <img src={logo} alt="ItsaBDias" className="h-9 w-9 object-contain" />
-          <span className="font-display font-bold text-lg text-foreground inline">ItsaBDias</span>
+          <img src={logo} alt="ItsaBDias" className="h-9 w-9 object-contain animate-glow-pulse" />
+          <span className="font-display font-bold text-lg text-gradient-neon hidden xs:inline">ItsaBDias</span>
         </Link>
 
         <nav className="hidden xl:flex items-center gap-1 flex-1 justify-center">
@@ -84,15 +83,15 @@ export function Navbar() {
               key={l.to}
               to={l.to}
               className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-secondary/50 inline-flex items-center gap-1.5"
-              activeProps={{ className: "px-3 py-2 text-sm font-medium text-foreground rounded-md bg-primary/10 border-b-2 border-primary inline-flex items-center gap-1.5" }}
+              activeProps={{ className: "px-3 py-2 text-sm font-medium text-foreground rounded-md bg-secondary/60 shadow-neon-blue inline-flex items-center gap-1.5" }}
             >
               <l.Icon className="h-3.5 w-3.5" /> {l.label}
             </Link>
           ))}
           <div className="relative">
-            <Button variant="ghost" onClick={() => setMoreOpen((value) => !value)} className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-secondary/50 inline-flex items-center gap-1.5" aria-expanded={moreOpen} aria-label="Abrir más secciones">
+            <button onClick={() => setMoreOpen((value) => !value)} className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-secondary/50 inline-flex items-center gap-1.5" aria-expanded={moreOpen} aria-label="Abrir más secciones">
               <Menu className="h-3.5 w-3.5" /> Más <ChevronDown className="h-3.5 w-3.5" />
-            </Button>
+            </button>
             {moreOpen && <div className="absolute top-full right-0 mt-2 w-64 rounded-lg border border-border bg-popover p-2 shadow-card">
               {[primaryLinks[6], primaryLinks[7], { to: "/juego", label: "NEXUS Protocol", Icon: Gamepad2 }, { to: "/bug-hunter", label: "Bug Hunter", Icon: Gamepad2 }, { to: "/staff", label: "Staff público", Icon: Users }, ...staffProgramLinks].map((l) => (
                 <Link key={l.to} to={l.to} onClick={() => setMoreOpen(false)} className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground"><l.Icon className="h-4 w-4 text-neon-cyan" />{l.label}</Link>
@@ -101,7 +100,7 @@ export function Navbar() {
           </div>
           <Link
             to="/premium"
-            className="ml-1 px-3 py-2 text-sm font-bold rounded-md membership-link hover:opacity-90 transition-shadow inline-flex items-center gap-1.5"
+            className="ml-1 px-3 py-2 text-sm font-bold rounded-md bg-gradient-to-r from-yellow-400 to-amber-500 text-black hover:shadow-[0_0_18px_rgba(251,191,36,0.6)] transition-shadow inline-flex items-center gap-1.5"
           >
             <Crown className="h-3.5 w-3.5" /> Premium
           </Link>
@@ -135,12 +134,12 @@ export function Navbar() {
                   {myUsername}
                 </Link>
               ) : null}
-              <Button
-                variant="ghost" onClick={() => signOut()}
+              <button
+                onClick={() => signOut()}
                 className="hidden 2xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-border hover:border-neon-purple/60 text-xs font-semibold"
               >
                 <LogOut className="h-3.5 w-3.5" /> Salir
-              </Button>
+              </button>
             </>
           ) : (
             <Link
@@ -158,13 +157,13 @@ export function Navbar() {
           >
             <Youtube className="h-4 w-4" /> Suscribirse
           </a>
-          <Button
-            variant="ghost" size="icon" onClick={() => setOpen(!open)}
+          <button
+            onClick={() => setOpen(!open)}
             className="xl:hidden p-2 rounded-md hover:bg-secondary"
             aria-label={open ? "Cerrar menú" : "Abrir menú"}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
+          </button>
         </div>
       </div>
 
@@ -175,7 +174,7 @@ export function Navbar() {
             <Link
               to="/premium"
               onClick={() => setOpen(false)}
-              className="flex items-center justify-between gap-2 px-4 py-3 rounded-lg membership-link font-bold"
+              className="flex items-center justify-between gap-2 px-4 py-3 rounded-lg bg-gradient-to-r from-yellow-400 to-amber-500 text-black font-bold shadow-[0_0_20px_rgba(251,191,36,0.4)]"
             >
               <span className="inline-flex items-center gap-2"><Crown className="h-5 w-5" /> Hazte Premium</span>
               <span className="text-xs opacity-80">$3.99/mes →</span>
@@ -200,9 +199,9 @@ export function Navbar() {
                   <Link to="/profile" onClick={() => setOpen(false)} className="px-3 py-2 rounded-md text-sm hover:bg-secondary/60 inline-flex items-center gap-2">
                     <UserIcon className="h-4 w-4 text-neon-cyan" /> Mi perfil {myUsername ? `(${myUsername})` : ""}
                   </Link>
-                  <Button variant="ghost" onClick={() => { setOpen(false); signOut(); }} className="text-left px-3 py-2 rounded-md text-sm hover:bg-secondary/60 inline-flex items-center gap-2">
+                  <button onClick={() => { setOpen(false); signOut(); }} className="text-left px-3 py-2 rounded-md text-sm hover:bg-secondary/60 inline-flex items-center gap-2">
                     <LogOut className="h-4 w-4" /> Salir
-                  </Button>
+                  </button>
                 </>
               ) : (
                 <Link to="/auth" onClick={() => setOpen(false)} className="px-3 py-2 rounded-md text-sm bg-gradient-neon text-primary-foreground font-semibold text-center">

@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Code2, Cpu, Gamepad2, Sparkles, Zap, BrainCircuit, Wrench, Trophy, Rocket, GraduationCap, MessageSquare } from "lucide-react";
+import { ArrowRight, Code2, Cpu, Gamepad2, Sparkles, Youtube, Zap, BrainCircuit, Wrench } from "lucide-react";
 import { PageShell } from "@/components/PageShell";
-import { Button } from "@/components/ui/button";
+import { SectionTitle } from "@/components/SectionTitle";
+import logo from "@/assets/logo.png";
 import heroBg from "@/assets/hero-bg.jpg";
 
 export const Route = createFileRoute("/")({
@@ -53,67 +54,131 @@ const categories: { icon: typeof Code2; title: string; desc: string; to?: string
   { icon: Cpu, title: "Tecnología", desc: "Noticias, gadgets y tendencias.", to: "/tecnologia" },
 ];
 
-const destinations = [
-  { to: "/niveles", title: "Niveles y recompensas", detail: "Tu próxima conquista", Icon: Trophy },
-  { to: "/projects", title: "Proyectos", detail: "Creaciones de la comunidad", Icon: Rocket },
-  { to: "/academy", title: "Academy", detail: "Continúa aprendiendo", Icon: GraduationCap },
-  { to: "/community", title: "Comunidad", detail: "Conecta con tu equipo", Icon: MessageSquare },
-];
-
 function Home() {
   return (
     <PageShell>
-      <section className="home-hero relative flex items-center overflow-hidden border-b border-border">
-        <img src={heroBg} alt="Universo tecnológico de ItsaBDias" className="absolute inset-0 h-full w-full object-cover object-center" fetchPriority="high" />
-        <div className="home-hero-shade absolute inset-0" aria-hidden="true" />
-        <div className="relative mx-auto w-full max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
-          <div className="flex items-center gap-2 text-xs font-mono text-neon-cyan">
-            <span className="h-2 w-2 bg-neon-cyan rounded-full" /> TECH · GAMING · COMUNIDAD
-          </div>
-          <h1 className="mt-5 text-4xl font-black sm:text-6xl lg:text-7xl">ItsaBDias</h1>
-          <p className="mt-4 max-w-xl text-xl font-semibold sm:text-2xl">Aprende tecnología. Crea tu siguiente nivel.</p>
-          <p className="mt-4 max-w-lg text-base text-muted-foreground sm:text-lg">IA, proyectos y conocimiento para quienes no se conforman con jugar: quieren crear.</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="font-bold"><Link to="/ai"><Sparkles /> Abrir NEXUS <ArrowRight /></Link></Button>
-            <Button asChild variant="outline" size="lg"><Link to="/niveles"><Trophy /> Mis recompensas</Link></Button>
-          </div>
-        </div>
-      </section>
+      {/* HERO */}
+      <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
+        <div
+          className="absolute inset-0 -z-10 opacity-40"
+          style={{
+            backgroundImage: `url(${heroBg})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-background/40 via-background/70 to-background" />
 
-      <nav aria-label="Accesos de la comunidad" className="border-b border-border bg-card/60">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
-          {destinations.map(({ to, title, detail, Icon }) => (
-            <Link key={to} to={to} className="group flex min-w-0 items-center gap-3 border-b border-border px-5 py-5 transition-colors hover:bg-secondary/70 sm:px-8 lg:border-b-0">
-              <Icon className="h-6 w-6 shrink-0 text-neon-cyan" />
-              <div className="min-w-0"><p className="text-sm font-bold sm:text-base">{title}</p><p className="mt-1 text-xs text-muted-foreground">{detail}</p></div>
-              <ArrowRight className="ml-auto hidden h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 sm:block" />
+        <div className="text-center px-6 max-w-5xl">
+          <img
+            src={logo}
+            alt="ItsaBDias"
+            width={1024}
+            height={1024}
+            className="mx-auto h-40 w-40 sm:h-56 sm:w-56 object-contain animate-float animate-glow-pulse"
+          />
+          <div className="mt-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-mono uppercase tracking-[0.3em] text-neon-cyan">
+            <span className="h-1.5 w-1.5 rounded-full bg-neon-cyan animate-pulse" />
+            Online · Tech Community
+          </div>
+          <h1 className="mt-6 text-5xl sm:text-7xl lg:text-8xl font-black leading-[0.95]">
+            <span className="text-gradient-neon">Aprende tecnología,</span>
+            <br />
+            <span className="text-foreground">crea el futuro.</span>
+          </h1>
+          <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
+            Bienvenido al universo de <span className="text-neon-cyan font-semibold">ItsaBDias</span>.
+            Tutoriales, soporte tech, IA, Roblox y desarrollo de videojuegos para la próxima generación de creadores.
+          </p>
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <Link
+              to="/help"
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-md bg-gradient-neon text-primary-foreground font-bold shadow-neon-blue hover:shadow-neon-purple transition-all"
+            >
+              Pedir Ayuda Tech
+              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Link>
-          ))}
-        </div>
-      </nav>
-
-      <section className="px-5 py-12 sm:px-8 sm:py-16">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
-            <div><p className="mb-3 text-xs font-mono text-neon-cyan">EXPLORA / APRENDE / CREA</p><h2 className="text-2xl font-bold sm:text-3xl">Elige tu universo</h2></div>
-            <Button asChild variant="ghost" className="text-neon-cyan"><Link to="/tutoriales">Ver tutoriales <ArrowRight /></Link></Button>
+            <a
+              href="https://youtube.com/@ITSABDIAS"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-md glass border border-neon-purple/40 hover:border-neon-purple font-semibold transition-all hover:shadow-neon-purple"
+            >
+              <Youtube className="h-5 w-5" /> Suscríbete al Canal
+            </a>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {categories.map((c) => (
-              <Link key={c.title} to={c.to ?? "/tutoriales"} className="home-category group flex min-h-44 flex-col rounded-lg border border-border p-5 transition-[transform,border-color] duration-200">
-                <div className="flex items-center justify-between"><c.icon className="category-icon h-7 w-7 text-neon-cyan" /><ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground" /></div>
-                <h3 className="mt-5 text-base font-bold">{c.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{c.desc}</p>
-              </Link>
+
+          {/* stats */}
+          <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+            {[
+              ["10+", "Categorías"],
+              ["∞", "Tutoriales"],
+              ["24/7", "Comunidad"],
+              ["AI", "Powered"],
+            ].map(([k, v]) => (
+              <div key={v} className="glass rounded-lg p-4 neon-border">
+                <div className="text-2xl font-bold text-gradient-neon">{k}</div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground">{v}</div>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="border-y border-border bg-secondary/30 px-5 py-10 sm:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 sm:flex-row sm:items-center">
-          <div><p className="text-xs font-mono text-neon-cyan">CREADO POR LA COMUNIDAD</p><h2 className="mt-3 text-xl font-bold sm:text-2xl">Tu próximo proyecto empieza aquí.</h2></div>
-          <Button asChild variant="outline" size="lg"><Link to="/projects"><Rocket /> Explorar proyectos <ArrowRight /></Link></Button>
+      {/* CATEGORIES */}
+      <section className="relative py-24 px-6">
+        <div className="mx-auto max-w-7xl">
+          <SectionTitle
+            eyebrow="// areas"
+            title="Explora el universo tech"
+            subtitle="Cada nodo es una puerta a nuevo conocimiento. Elige tu ruta."
+          />
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {categories.map((c) => {
+              const inner = (
+                <>
+                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-br from-neon-blue/10 to-neon-purple/10" />
+                  <c.icon className="h-8 w-8 text-neon-cyan relative" />
+                  <h3 className="mt-4 font-bold text-lg relative">{c.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground relative">{c.desc}</p>
+                </>
+              );
+              const cls =
+                "group relative rounded-xl p-6 bg-gradient-card border border-border hover:border-neon-blue/60 hover:-translate-y-1 transition-all overflow-hidden block";
+              return c.to ? (
+                <Link key={c.title} to={c.to} className={cls}>
+                  {inner}
+                </Link>
+              ) : (
+                <div key={c.title} className={cls}>
+                  {inner}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA STRIP */}
+      <section className="relative py-20 px-6">
+        <div className="mx-auto max-w-5xl glass rounded-2xl p-10 sm:p-16 text-center neon-border overflow-hidden relative">
+          <div className="absolute inset-0 grid-bg opacity-20" />
+          <div className="relative">
+            <h2 className="text-3xl sm:text-5xl font-bold">
+              Únete a la <span className="text-gradient-neon">comunidad</span>
+            </h2>
+            <p className="mt-4 text-muted-foreground max-w-xl mx-auto">
+              Comparte proyectos, resuelve dudas y conecta con creadores que están construyendo lo siguiente.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link to="/community" className="px-6 py-3 rounded-md bg-gradient-neon text-primary-foreground font-bold shadow-neon-purple">
+                Entrar a la comunidad
+              </Link>
+              <Link to="/projects" className="px-6 py-3 rounded-md glass border border-neon-blue/40 hover:border-neon-blue font-semibold">
+                Ver proyectos
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
     </PageShell>
